@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --glass-hairline: rgba(15, 23, 42, 0.08);
+  --glass-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.95) inset,
+    0 10px 30px -12px rgba(15, 23, 42, 0.1),
+    0 2px 6px -2px rgba(15, 23, 42, 0.05);
+  --glass-shadow-lg: 0 1px 0 0 rgba(255, 255, 255, 0.95) inset,
+    0 24px 64px -20px rgba(15, 23, 42, 0.16),
+    0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --emerald: #16a34a;
+  --crimson: #dc2626;
+  --amber: #d97706;
+  --ink: #0f172a;
+  --canvas: #f8fafc;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+  scroll-padding-top: 0;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--canvas);
+  font-family: Geist, 'Noto Sans Devanagari', system-ui, sans-serif;
+  background-image:
+    radial-gradient(60rem 40rem at 12% 6%, rgba(22, 163, 74, 0.06), transparent 62%),
+    radial-gradient(52rem 36rem at 88% 12%, rgba(217, 119, 6, 0.05), transparent 60%),
+    radial-gradient(64rem 44rem at 50% 92%, rgba(15, 23, 42, 0.035), transparent 66%);
+  background-attachment: fixed;
+}
+
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Press feedback is available on every pointing device, including touch. */
+button:active,
+a:active,
+[role='button']:active {
+  transform: scale(0.97);
+  transition: transform 120ms ease-out;
+}
+
+button,
+[role='button'],
+.tab-control,
+.chip-control,
+.drag-handle {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Readable content (incident reports, hashes, copy) never disables selection. */
+
+input,
+textarea,
+select {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Inner scroll containers contain overscroll without touchmove preventDefault. */
+.overscroll-contain,
+[data-scroll-region],
+.drawer-scroll,
+.audit-scroll {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.snap-rail {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.snap-rail > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .snap-rail.snap-wrap {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+}
+
+/* Capability-gated hover, lift and 3D tilt. Never guessed from viewport width. */
+@media (hover: hover) and (pointer: fine) {
+  .glass-link:hover,
+  .nav-link:hover,
+  .card-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 1);
+    box-shadow: var(--glass-shadow-lg);
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+  }
+
+  .nav-link:hover {
+    transform: none;
+    color: var(--emerald);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1.5px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease-out;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .btn-step:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -14px rgba(15, 23, 42, 0.28);
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .tilt-surface {
+    transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 180ms ease-out;
+  }
+
+  .photo-zoom {
+    overflow: hidden;
+  }
+
+  .photo-zoom:hover > * {
+    transform: scale(1.025);
+    transition: transform 260ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tilt-surface {
+    transform: none !important;
+  }
+
+  .float-loop,
+  .pulse-loop {
+    animation: none !important;
+  }
+}
+
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-surface-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-lg);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-surface,
+  .glass-surface-strong {
+    background: rgba(255, 255, 255, 0.96);
+  }
+}
+
+/* Hero uses 100svh exactly — never 100vh or 100dvh. */
+.hero-viewport {
+  min-height: 100svh;
+}
+
+/* Fixed top navigation respects the status bar / notch. */
+.glass-nav-fixed {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Mobile bottom dock and sheets respect the home indicator. */
+.mobile-dock {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.mobile-sheet {
+  height: 100dvh;
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  overscroll-behavior: contain;
+}
+
+/* 3D hero must not trap vertical page scrolling on touch devices. */
+.hero-canvas-shell {
+  touch-action: pan-y;
+}
+
+.hero-canvas-shell[data-interact='active'] {
+  touch-action: none;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.float-loop {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.pulse-loop {
+  animation: soft-pulse 2.8s ease-in-out infinite;
+}
+
+.code-surface {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgba(22, 163, 74, 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
